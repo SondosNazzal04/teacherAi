@@ -1,6 +1,7 @@
 # ===== Step 1: Imports =====
 import pickle
 import re
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
 
 # ===== Step 2: Load model =====
 print("Loading model...")
@@ -60,6 +61,9 @@ for i, note in enumerate(new_notes, 1):
         prob = class_probs.get(label, 0)
         print(f"     - {label}: {prob:.3f}")
 
+# print("Accuracy:", accuracy_score(y_test, y_pred))
+# print("\nClassification Report:\n", classification_report(y_test, y_pred))
+# print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 print("\n" + "=" * 50)
 print("Legend:")
 print("- LOW: Student is performing well, no significant concerns")
